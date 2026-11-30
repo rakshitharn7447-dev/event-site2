@@ -1,5 +1,8 @@
 $(function () {
 
+  // false = works on GitHub Pages (no PHP). true = send the form to confirm.php (XAMPP / PHP hosting).
+  var USE_PHP = false;
+
   var EVENTS = [
     { id: "hack", name: "Hackathon", cat: "Technical", fee: 200, desc: "24-hour coding challenge in teams of 3." },
     { id: "web", name: "Web Design Contest", cat: "Technical", fee: 100, desc: "Build a responsive page using HTML, CSS and jQuery." },
@@ -91,9 +94,22 @@ $(function () {
       var t = 0;
       $("input[name='ev[]']:checked").each(function () { t += find($(this).val()).fee; });
       $("#fee").text("\u20B9" + t);
+      $("#payBox").toggle(t > 0);
     };
-    $("#regForm").on("change", "input", total);
+    var syncPay = function () {
+      var p = $("input[name='pay']:checked").val();
+      $("#upiBox").toggle(p === "UPI");
+      var notes = {
+        UPI: "Enter your UPI ID. Payment is confirmed on submit (demo).",
+        Card: "Card payment is confirmed on submit (demo). No card details are collected here.",
+        Cash: "Pay the total fee at the college registration desk and show your reference number."
+      };
+      $("#payNote").text(notes[p] || "");
+    };
+    $("#regForm").on("change", "input", function () { total(); syncPay(); });
+    $("#regForm").on("reset", function () { setTimeout(function () { total(); syncPay(); }, 0); });
     total();
+    syncPay();
 
     $("#usn").on("input", function () { this.value = this.value.toUpperCase(); });
     $("#phone").on("input", function () { this.value = this.value.replace(/\D/g, "").slice(0, 10); });
@@ -119,18 +135,55 @@ $(function () {
         err = "Address is too short.";
       } else if ($("input[name='ev[]']:checked").length === 0) {
         err = "Please select at least one event.";
+      } else if (!$("input[name='pay']:checked").length) {
+        err = "Please choose a payment method.";
+      } else if ($("input[name='pay']:checked").val() === "UPI" && !/^[A-Za-z0-9._-]{2,}@[A-Za-z]{2,}$/.test($.trim($("#upi").val()))) {
+        err = "Please enter a valid UPI ID like name@okaxis.";
       } else if (!$("#agree").is(":checked")) {
         err = "Please accept the terms to continue.";
       }
       if (err) {
         e.preventDefault();
         $("#formMsg").addClass("error").text(err);
+        return;
       }
-      // if there is no error the form is sent to confirm.php
+      if (USE_PHP) { return; } // no error: the form is sent to confirm.php
+
+      // No PHP available: save in this browser and show the confirmation here
+      e.preventDefault();
+      var chosen = [], total = 0;
+      $("input[name='ev[]']:checked").each(function () {
+        var ev = find($(this).val());
+        chosen.push(ev.name);
+        total += ev.fee;
+      });
+      var pay = $("input[name='pay']:checked").val();
+      var payText = pay === "UPI" ? "UPI (" + $.trim($("#upi").val()) + ") - Paid"
+                  : pay === "Card" ? "Card - Paid"
+                  : "Pay at college desk - Pending";
+      var ref = "SAR" + Date.now().toString().slice(-6);
+      var all = getRegs();
+      all.push({ ref: ref, name: f.name, usn: f.usn, email: f.email, phone: f.phone,
+                 dept: f.dept, sem: f.sem, address: f.address, events: chosen, fee: total, payment: payText });
+      try { localStorage.setItem("regs", JSON.stringify(all)); } catch (x) {}
+
+      var $box = $('<section class="card"></section>').append(
+        $("<h1></h1>").text("Registration Successful"),
+        $('<p class="muted"></p>').text("Thank you, " + f.name + "! Your registration for Sarang 2027 is confirmed."),
+        table([
+          ["Reference No.", ref], ["Name", f.name], ["USN", f.usn], ["Email", f.email],
+          ["Phone", f.phone], ["Department", f.dept], ["Semester", f.sem],
+          ["Address", f.address], ["Events", chosen.join(", ")], ["Total Fee", "\u20B9" + total], ["Payment", payText]
+        ]),
+        $('<button class="btn" id="printBtn" type="button">Print</button>'),
+        $('<a class="btn outline" href="register.html">New Registration</a>')
+      );
+      $("main").empty().append($box);
+      window.scrollTo(0, 0);
     });
   }
 
   // ----- Print button (confirmation page) -----
-  $("#printBtn").click(function () { window.print(); });
+  $(document).on("click", "#printBtn", function () { window.print(); });
 
 });

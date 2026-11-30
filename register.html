@@ -41,13 +41,26 @@
       <div class="pills" id="choices"></div>
       <label class="lbl"><input type="checkbox" id="agree" style="width:auto;margin-right:8px">I agree to the rules and terms of Sarang 2027</label>
       <p class="big">Total Fee: <span class="fee" id="fee">&#8377;0</span></p>
+      <div id="payBox" style="display:none">
+        <span class="lbl">Payment Method</span>
+        <div class="pills">
+          <label class="pill"><input type="radio" name="pay" value="UPI"><span>UPI</span></label>
+          <label class="pill"><input type="radio" name="pay" value="Card"><span>Debit / Credit Card</span></label>
+          <label class="pill"><input type="radio" name="pay" value="Cash"><span>Pay at college desk</span></label>
+        </div>
+        <div id="upiBox" style="display:none">
+          <label class="lbl" for="upi">UPI ID</label>
+          <input type="text" id="upi" name="upi" placeholder="e.g. yourname@okaxis">
+        </div>
+        <p class="muted" id="payNote"></p>
+      </div>
       <button type="submit" class="btn">Submit</button>
       <button type="reset" class="btn outline">Reset</button>
       <p id="formMsg"></p>
     </form>
   </section>
 </main>
-<footer>&copy; 2027 Sarang | YOUR COLLEGE NAME | Web Technology Lab</footer>
+<footer>&copy; 2027 Sarang |Rajeev institute of Technology | Web Technology Lab</footer>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script src="app.js"></script>
 </body>
