@@ -4,64 +4,211 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Register | Sarang 2027</title>
+  <!-- If your CSS file has a different name, change it here -->
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="extra.css">
 </head>
 <body>
-<header>
+
   <nav>
-    <span class="logo">Sarang 2027</span>
+    <strong>Sarang 2027</strong>
     <a href="index.html">Home</a>
     <a href="events.html">Events</a>
     <a href="register.html">Register</a>
     <a href="contact.html">Contact</a>
-    <button id="themeBtn" title="Toggle dark mode">&#9788;</button>
   </nav>
-</header>
-<main>
-  <section class="card">
+
+  <main>
     <h1>Online Registration Form</h1>
-    <p class="muted">Sarang 2027 &mdash; fill in your details and select your events.</p>
-    <form id="regForm" action="confirm.php" method="post">
-      <label class="lbl" for="name">Full Name</label>
-      <input type="text" id="name" name="name" placeholder="Your full name">
-      <label class="lbl" for="usn">USN</label>
-      <input type="text" id="usn" name="usn" placeholder="e.g. 1AB23CS045" maxlength="10">
-      <label class="lbl" for="email">Email</label>
-      <input type="text" id="email" name="email" placeholder="you@example.com">
-      <label class="lbl" for="phone">Phone Number</label>
-      <input type="text" id="phone" name="phone" placeholder="10-digit mobile number">
-      <label class="lbl" for="dept">Department</label>
-      <select id="dept" name="dept"><option value="">-- Select --</option><option>CSE</option><option>ISE</option><option>ECE</option><option>EEE</option><option>Mechanical</option><option>Civil</option><option>Other</option></select>
-      <label class="lbl" for="sem">Semester</label>
-      <select id="sem" name="sem"><option value="">-- Select --</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
-      <label class="lbl" for="address">Address</label>
-      <textarea id="address" name="address" rows="3" placeholder="Your full address"></textarea>
-      <span class="lbl">Select Events (you can select many)</span>
-      <div class="pills" id="choices"></div>
-      <label class="lbl"><input type="checkbox" id="agree" style="width:auto;margin-right:8px">I agree to the rules and terms of Sarang 2027</label>
-      <p class="big">Total Fee: <span class="fee" id="fee">&#8377;0</span></p>
-      <div id="payBox" style="display:none">
-        <span class="lbl">Payment Method</span>
-        <div class="pills">
-          <label class="pill"><input type="radio" name="pay" value="UPI"><span>UPI</span></label>
-          <label class="pill"><input type="radio" name="pay" value="Card"><span>Debit / Credit Card</span></label>
-          <label class="pill"><input type="radio" name="pay" value="Cash"><span>Pay at college desk</span></label>
-        </div>
-        <div id="upiBox" style="display:none">
-          <label class="lbl" for="upi">UPI ID</label>
-          <input type="text" id="upi" name="upi" placeholder="e.g. yourname@okaxis">
-        </div>
-        <p class="muted" id="payNote"></p>
+    <p>Sarang 2027 — fill in your details and select your events.</p>
+
+    <form id="regForm">
+      <label>Full Name
+        <input type="text" name="name" required>
+      </label><br><br>
+
+      <label>USN
+        <input type="text" name="usn" required>
+      </label><br><br>
+
+      <label>Email
+        <input type="email" name="email" required>
+      </label><br><br>
+
+      <label>Phone Number
+        <input type="tel" name="phone" pattern="[0-9]{10}" title="Enter 10 digit number" required>
+      </label><br><br>
+
+      <label>Department
+        <select name="department" required>
+          <option value="">-- Select --</option>
+          <option>CSE</option>
+          <option>ISE</option>
+          <option>ECE</option>
+          <option>EEE</option>
+          <option>Mechanical</option>
+          <option>Civil</option>
+          <option>Other</option>
+        </select>
+      </label><br><br>
+
+      <label>Semester
+        <select name="semester" required>
+          <option value="">-- Select --</option>
+          <option>1</option><option>2</option><option>3</option><option>4</option>
+          <option>5</option><option>6</option><option>7</option><option>8</option>
+        </select>
+      </label><br><br>
+
+      <label>Address<br>
+        <textarea name="address" rows="3" required></textarea>
+      </label><br><br>
+
+      <p><strong>Select Events (you can select many)</strong></p>
+      <!-- Change the event names and fees (data-fee) to match your events page -->
+      <label><input type="checkbox" name="events" value="Coding Contest" data-fee="100"> Coding Contest (₹100)</label><br>
+      <label><input type="checkbox" name="events" value="Web Design" data-fee="100"> Web Design (₹100)</label><br>
+      <label><input type="checkbox" name="events" value="Quiz" data-fee="50"> Quiz (₹50)</label><br>
+      <label><input type="checkbox" name="events" value="Singing" data-fee="50"> Singing (₹50)</label><br>
+      <label><input type="checkbox" name="events" value="Dance" data-fee="50"> Dance (₹50)</label><br>
+      <label><input type="checkbox" name="events" value="Cricket" data-fee="150"> Cricket (₹150)</label><br><br>
+
+      <label>
+        <input type="checkbox" id="terms" required>
+        I agree to the rules and terms of Sarang 2027
+      </label><br><br>
+
+      <p><strong>Total Fee: ₹<span id="total">0</span></strong></p>
+
+      <p><strong>Payment Method</strong></p>
+      <label><input type="radio" name="payment" value="UPI" required> UPI</label>
+      <label><input type="radio" name="payment" value="Card"> Debit / Credit Card</label>
+      <label><input type="radio" name="payment" value="Desk"> Pay at college desk</label>
+      <br><br>
+
+      <div id="upiBox" style="display:none;">
+        <label>UPI ID
+          <input type="text" name="upi" id="upiId" placeholder="name@upi">
+        </label><br><br>
       </div>
-      <button type="submit" class="btn">Submit</button>
-      <button type="reset" class="btn outline">Reset</button>
-      <p id="formMsg"></p>
+
+      <button type="submit">Submit</button>
+      <button type="reset" id="resetBtn">Reset</button>
     </form>
-  </section>
-</main>
-<footer>&copy; 2027 Sarang |Rajeev institute of Technology | Web Technology Lab</footer>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-<script src="app.js"></script>
+
+    <div id="result" style="display:none; margin-top:20px; padding:15px; border:2px solid green;">
+      <h2>Registration Successful ✅</h2>
+      <p>Your Registration ID: <strong id="regId"></strong></p>
+      <p id="summary"></p>
+    </div>
+  </main>
+
+  <footer>© 2027 Sarang | Rajeev Institute of Technology | Web Technology Lab</footer>
+
+  <script>
+    var form = document.getElementById("regForm");
+    var totalSpan = document.getElementById("total");
+    var upiBox = document.getElementById("upiBox");
+    var upiId = document.getElementById("upiId");
+
+    // Calculate total fee
+    function updateTotal() {
+      var total = 0;
+      var boxes = form.querySelectorAll('input[name="events"]:checked');
+      for (var i = 0; i < boxes.length; i++) {
+        total += Number(boxes[i].getAttribute("data-fee"));
+      }
+      totalSpan.textContent = total;
+      return total;
+    }
+
+    form.querySelectorAll('input[name="events"]').forEach(function (b) {
+      b.addEventListener("change", updateTotal);
+    });
+
+    // Show UPI box only when UPI is selected
+    form.querySelectorAll('input[name="payment"]').forEach(function (r) {
+      r.addEventListener("change", function () {
+        var isUpi = form.querySelector('input[name="payment"]:checked').value === "UPI";
+        upiBox.style.display = isUpi ? "block" : "none";
+        upiId.required = isUpi;
+      });
+    });
+
+    // Reset
+    document.getElementById("resetBtn").addEventListener("click", function () {
+      setTimeout(function () {
+        updateTotal();
+        upiBox.style.display = "none";
+        document.getElementById("result").style.display = "none";
+      }, 0);
+    });
+
+    // Submit
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var selected = form.querySelectorAll('input[name="events"]:checked');
+      if (selected.length === 0) {
+        alert("Please select at least one event");
+        return;
+      }
+
+      var events = [];
+      for (var i = 0; i < selected.length; i++) events.push(selected[i].value);
+
+      var data = {
+        name: form.name.value,
+        usn: form.usn.value,
+        email: form.email.value,
+        phone: form.phone.value,
+        department: form.department.value,
+        semester: form.semester.value,
+        address: form.address.value,
+        events: events,
+        total: updateTotal(),
+        payment: form.querySelector('input[name="payment"]:checked').value,
+        regId: "SRG27-" + Date.now().toString().slice(-6)
+      };
+
+      // PASTE YOUR FORMSPREE LINK BETWEEN THE QUOTES BELOW
+      var FORM_URL = "https://formspree.io/f/xjyrvkga";
+
+      var payload = {
+        name: data.name,
+        usn: data.usn,
+        email: data.email,
+        phone: data.phone,
+        department: data.department,
+        semester: data.semester,
+        address: data.address,
+        events: data.events.join(", "),
+        total_fee: data.total,
+        payment: data.payment,
+        registration_id: data.regId
+      };
+
+      fetch(FORM_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      })
+      .then(function (res) {
+        if (!res.ok) throw new Error("Failed");
+        document.getElementById("regId").textContent = data.regId;
+        document.getElementById("summary").textContent =
+          data.name + " | " + data.events.join(", ") + " | Total: ₹" + data.total;
+        document.getElementById("result").style.display = "block";
+        document.getElementById("result").scrollIntoView({ behavior: "smooth" });
+        form.reset();
+        updateTotal();
+        upiBox.style.display = "none";
+      })
+      .catch(function () {
+        alert("Registration failed. Check internet or the Formspree link.");
+      });
+    });
+  </script>
 </body>
 </html>
+
+F
