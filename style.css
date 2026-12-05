@@ -353,3 +353,99 @@ footer {
   body { background: #ffffff; animation: none; }
   .card { box-shadow: none; animation: none; background: #ffffff; }
 }
+/* ===== Registration form styles ===== */
+nav a {
+  color: #0b3c5d;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+nav a:hover { background: #0b78b8; color: #fff; }
+
+form {
+  max-width: 720px;
+  margin: 30px auto;
+  padding: 28px;
+  background: #fff;
+  border-radius: 16px;
+  border-top: 6px solid #0b78b8;
+  box-shadow: 0 10px 30px rgba(11, 120, 184, 0.2);
+}
+
+form label {
+  display: block;
+  font-weight: 600;
+  color: #0b3c5d;
+  margin: 14px 0 6px;
+}
+
+form input[type=text],
+form input[type=email],
+form input[type=tel],
+form select,
+form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 2px solid #cfe5f3;
+  border-radius: 10px;
+  font-size: 15px;
+  background: #f7fbff;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+  outline: none;
+  border-color: #0b78b8;
+  box-shadow: 0 0 0 3px rgba(11, 120, 184, 0.2);
+}
+
+form input[type=checkbox],
+form input[type=radio] {
+  width: auto;
+  margin-right: 8px;
+  accent-color: #0b78b8;
+}
+
+form label:has(input[type=checkbox]),
+form label:has(input[type=radio]) {
+  display: inline-block;
+  margin: 4px 6px 4px 0;
+  padding: 8px 14px;
+  background: #eaf5fc;
+  border: 2px solid #cfe5f3;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+form label:has(input:checked) {
+  background: #d6ecfa;
+  border-color: #0b78b8;
+}
+
+form button,
+form input[type=submit],
+form input[type=reset] {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 14px 8px 0 0;
+}
+
+form button[type=submit],
+form input[type=submit] {
+  background: linear-gradient(90deg, #0b78b8, #14b8a6);
+  color: #fff;
+}
+
+form button[type=reset],
+form input[type=reset] {
+  background: #e5e7eb;
+  color: #374151;
+}
