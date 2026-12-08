@@ -7,53 +7,106 @@
   <!-- If your CSS file has a different name, change it here -->
   <link rel="stylesheet" href="style.css">
   <style>
-    :root { --c1:#4f46e5; --c2:#7c3aed; --accent:#f97316; }
-    body { margin:0; font-family:"Segoe UI",Arial,sans-serif; color:#1f2937;
-           background:linear-gradient(135deg,#eef2ff,#fdf2f8); }
+    :root { --night:#0d0a2b; --pink:#ff2e93; --gold:#ffc400; --teal:#00e5c3; --ink:#e9e6ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink);
+           font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;
+           background:
+             radial-gradient(circle at 12% 8%, rgba(255,46,147,.35), transparent 38%),
+             radial-gradient(circle at 90% 20%, rgba(0,229,195,.28), transparent 40%),
+             radial-gradient(circle at 50% 100%, rgba(255,196,0,.20), transparent 45%),
+             var(--night);
+           background-attachment:fixed; }
 
-    nav { display:flex; align-items:center; gap:14px; flex-wrap:wrap; padding:14px 24px;
-          background:linear-gradient(90deg,var(--c1),var(--c2)); }
-    nav strong { color:#fff; font-size:22px; margin-right:auto; }
-    nav a { color:#fff; text-decoration:none; font-weight:600; padding:6px 14px; border-radius:20px; }
-    nav a:hover { background:rgba(255,255,255,.25); }
+    /* ---------- Navigation ---------- */
+    nav { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:14px 26px;
+          background:rgba(255,255,255,.06); backdrop-filter:blur(10px);
+          border-bottom:1px solid rgba(255,255,255,.12); position:sticky; top:0; z-index:5; }
+    nav strong { margin-right:auto; font-size:24px; letter-spacing:2px; text-transform:uppercase;
+                 background:linear-gradient(90deg,var(--pink),var(--gold),var(--teal));
+                 -webkit-background-clip:text; background-clip:text; color:transparent; }
+    nav a { color:var(--ink); text-decoration:none; font-weight:700; padding:7px 16px;
+            border-radius:30px; border:1px solid transparent; transition:.25s; }
+    nav a:hover { border-color:var(--teal); color:var(--teal); box-shadow:0 0 14px rgba(0,229,195,.45); }
 
-    main { max-width:720px; margin:30px auto; padding:0 16px; }
-    main h1 { color:var(--c1); margin-bottom:4px; }
-    main > p { margin-top:0; color:#6b7280; }
+    /* ---------- Heading ---------- */
+    main { max-width:760px; margin:34px auto 10px; padding:0 16px; }
+    main h1 { text-align:center; font-size:clamp(28px,6vw,44px); margin:0 0 6px; letter-spacing:1px;
+              background:linear-gradient(90deg,var(--gold),var(--pink),var(--teal));
+              -webkit-background-clip:text; background-clip:text; color:transparent;
+              filter:drop-shadow(0 0 14px rgba(255,46,147,.45)); }
+    main > p { text-align:center; margin:0 0 26px; color:#b9b3ee; }
 
-    #regForm { background:#fff; padding:26px; border-radius:16px;
-               border-top:6px solid var(--accent);
-               box-shadow:0 10px 30px rgba(79,70,229,.18); }
+    /* ---------- Festival pass card ---------- */
+    #regForm { position:relative; padding:30px 28px 34px; border-radius:22px; border:2px solid transparent;
+               background:linear-gradient(rgba(21,15,61,.92),rgba(21,15,61,.92)) padding-box,
+                          linear-gradient(135deg,var(--pink),var(--gold),var(--teal)) border-box;
+               box-shadow:0 20px 60px rgba(255,46,147,.25), 0 0 0 6px rgba(255,255,255,.04); }
+    #regForm::before { content:"\2726  SARANG 2027  \2022  FESTIVAL PASS  \2726"; display:block; text-align:center;
+                       font-size:12px; font-weight:700; letter-spacing:4px; color:var(--gold);
+                       padding-bottom:16px; margin-bottom:22px; border-bottom:2px dashed rgba(255,255,255,.22); }
     #regForm br { display:none; }
-    #regForm > label { display:block; font-weight:600; margin-bottom:16px; }
 
+    /* ---------- Fields ---------- */
+    #regForm > label { display:block; margin-bottom:18px; font-size:12px; font-weight:700;
+                       letter-spacing:1.5px; text-transform:uppercase; color:var(--teal); }
     #regForm input:not([type=checkbox]):not([type=radio]),
     #regForm select, #regForm textarea {
-      display:block; width:100%; box-sizing:border-box; margin-top:6px; padding:10px 12px;
-      border:2px solid #e5e7eb; border-radius:10px; font-size:15px; font-family:inherit; background:#fafafa; }
+      display:block; width:100%; margin-top:7px; padding:12px 14px; font-size:15px; font-family:inherit;
+      letter-spacing:0; text-transform:none; color:#fff; background:rgba(255,255,255,.07);
+      border:1.5px solid rgba(255,255,255,.18); border-radius:12px; transition:.25s; }
+    #regForm select option { background:#1a1448; color:#fff; }
     #regForm input:focus, #regForm select:focus, #regForm textarea:focus {
-      outline:none; border-color:var(--c1); background:#fff; box-shadow:0 0 0 3px rgba(79,70,229,.15); }
+      outline:none; border-color:var(--pink); background:rgba(255,46,147,.10);
+      box-shadow:0 0 0 4px rgba(255,46,147,.22), 0 0 18px rgba(255,46,147,.35); }
 
-    #regForm p { margin:20px 0 8px; }
+    #regForm p { margin:24px 0 10px; font-size:12px; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); }
+
+    /* ---------- Neon chips (events, payment, terms) ---------- */
     #regForm label:has(input[type=checkbox]),
     #regForm label:has(input[type=radio]) {
-      display:inline-block; margin:4px 6px 4px 0; padding:8px 14px; background:#f5f3ff;
-      border:2px solid #ddd6fe; border-radius:25px; cursor:pointer; font-weight:500; }
-    #regForm label:has(input:checked) { background:#ede9fe; border-color:var(--c1); color:var(--c1); }
+      display:inline-flex; align-items:center; gap:8px; margin:5px 6px 5px 0; padding:9px 16px;
+      font-size:14px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--ink);
+      background:rgba(255,255,255,.06); border:1.5px solid rgba(255,255,255,.2);
+      border-radius:40px; cursor:pointer; transition:.25s; }
+    #regForm label:has(input[type=checkbox]):hover,
+    #regForm label:has(input[type=radio]):hover { border-color:var(--teal); transform:translateY(-2px); }
+    #regForm label:has(input:checked) { color:#0d0a2b; border-color:transparent;
+      background:linear-gradient(90deg,var(--gold),var(--teal)); box-shadow:0 0 18px rgba(0,229,195,.5); }
+    #regForm label:has(input:checked)::after { content:"\2713"; font-weight:900; }
+    #regForm input[type=checkbox], #regForm input[type=radio] { accent-color:var(--pink); width:16px; height:16px; margin:0; }
 
-    #regForm p:has(#total) { font-size:20px; color:var(--c1); background:#eef2ff;
-                             padding:12px 16px; border-radius:12px; }
+    /* ---------- Ticket price ---------- */
+    #regForm p:has(#total) { text-align:center; font-size:15px; letter-spacing:2px; color:#fff;
+      padding:16px; border-radius:16px; border:2px dashed var(--gold); background:rgba(255,196,0,.08); }
+    #regForm p:has(#total) strong { font-size:15px; }
+    #total { display:inline-block; font-size:34px; font-weight:900; color:var(--gold);
+             text-shadow:0 0 16px rgba(255,196,0,.7); }
 
-    #regForm button { padding:12px 28px; border:none; border-radius:10px; font-size:16px;
-                      font-weight:700; cursor:pointer; margin-top:10px; margin-right:8px; }
-    #regForm button[type=submit] { color:#fff; background:linear-gradient(90deg,var(--accent),#ea580c); }
-    #regForm button[type=reset] { background:#e5e7eb; color:#374151; }
-    #regForm button:hover { opacity:.9; transform:translateY(-1px); }
+    /* ---------- Buttons ---------- */
+    #regForm button { margin-top:18px; margin-right:10px; padding:14px 34px; border:none; border-radius:40px;
+                      font-size:16px; font-weight:800; letter-spacing:1px; cursor:pointer; transition:.25s; }
+    #regForm button[type=submit] { color:#0d0a2b; background:linear-gradient(90deg,var(--pink),var(--gold),var(--teal));
+      background-size:200% 100%; animation:shine 4s linear infinite; box-shadow:0 8px 24px rgba(255,46,147,.45); }
+    #regForm button[type=submit]:hover { transform:translateY(-3px) scale(1.03); box-shadow:0 12px 30px rgba(255,196,0,.55); }
+    #regForm button[type=reset] { color:var(--ink); background:transparent; border:1.5px solid rgba(255,255,255,.3); }
+    #regForm button[type=reset]:hover { border-color:var(--pink); color:var(--pink); }
+    @keyframes shine { 0% { background-position:0% 0; } 100% { background-position:200% 0; } }
 
-    #result { background:#ecfdf5; border-radius:14px; }
+    /* ---------- Success pass ---------- */
+    #result { margin-top:26px !important; padding:24px !important; text-align:center; border-radius:20px;
+              border:2px dashed var(--teal) !important; background:rgba(0,229,195,.10);
+              box-shadow:0 0 30px rgba(0,229,195,.35); }
+    #result h2 { margin-top:0; color:var(--teal); }
+    #regId { display:inline-block; padding:6px 16px; border-radius:30px; font-size:20px; letter-spacing:2px;
+             color:#0d0a2b; background:linear-gradient(90deg,var(--gold),var(--teal)); }
 
-    footer { text-align:center; padding:20px; color:#fff; margin-top:40px;
-             background:linear-gradient(90deg,var(--c1),var(--c2)); }
+    /* ---------- Footer ---------- */
+    footer { text-align:center; margin-top:44px; padding:22px; color:#b9b3ee; font-size:14px;
+             border-top:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.04); }
+
+    @media (max-width:600px) { #regForm { padding:24px 18px 28px; } nav { padding:12px 14px; } }
+    @media (prefers-reduced-motion:reduce) { #regForm button[type=submit] { animation:none; } }
   </style>
 </head>
 <body>
@@ -153,6 +206,21 @@
 
   <footer>© 2027 Sarang | Rajeev Institute of Technology | Web Technology Lab</footer>
 
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    // PASTE YOUR FIREBASE CONFIG HERE (same 6 lines as in admin.html)
+    var firebaseConfig = {
+      apiKey: "AIzaSyCHMdihtcs49B5B3GgdgGUvFX3fUFKRU4I",
+      authDomain: "sarang2027.firebaseapp.com",
+      projectId: "sarang2027",
+      storageBucket: "sarang2027.firebasestorage.app",
+      messagingSenderId: "678999472174",
+      appId: "1:678999472174:web:c87ef096e29b0345ebc7bf"
+    };
+    firebase.initializeApp(firebaseConfig);
+    var db = firebase.firestore();
+  </script>
   <script>
     var form = document.getElementById("regForm");
     var totalSpan = document.getElementById("total");
@@ -235,6 +303,9 @@
         payment: data.payment,
         registration_id: data.regId
       };
+
+      // Save to Firebase database
+      db.collection("registrations").add(Object.assign({}, payload, { createdAt: firebase.firestore.FieldValue.serverTimestamp() }));
 
       fetch(FORM_URL, {
         method: "POST",

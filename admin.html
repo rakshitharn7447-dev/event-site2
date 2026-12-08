@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Sarang 2027</title>
+  <style>
+    :root { --night:#0d0a2b; --pink:#ff2e93; --gold:#ffc400; --teal:#00e5c3; --ink:#e9e6ff; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:var(--ink);
+           font-family:"Trebuchet MS","Segoe UI",Arial,sans-serif;
+           background:
+             radial-gradient(circle at 12% 8%, rgba(255,46,147,.35), transparent 38%),
+             radial-gradient(circle at 90% 20%, rgba(0,229,195,.28), transparent 40%),
+             radial-gradient(circle at 50% 100%, rgba(255,196,0,.20), transparent 45%),
+             var(--night);
+           background-attachment:fixed; }
+
+    header { padding:16px 26px; font-size:22px; font-weight:800; letter-spacing:3px; text-transform:uppercase;
+             color:var(--gold); text-shadow:0 0 14px rgba(255,196,0,.6);
+             background:rgba(255,255,255,.06); backdrop-filter:blur(10px);
+             border-bottom:1px solid rgba(255,255,255,.12); }
+
+    /* ---------- Login pass ---------- */
+    .box { max-width:380px; margin:80px auto; padding:30px 26px; text-align:center; border-radius:22px;
+           border:2px solid transparent;
+           background:linear-gradient(rgba(21,15,61,.92),rgba(21,15,61,.92)) padding-box,
+                      linear-gradient(135deg,var(--pink),var(--gold),var(--teal)) border-box;
+           box-shadow:0 20px 60px rgba(255,46,147,.25); }
+    .box::before { content:"\2726  ADMIN ACCESS  \2726"; display:block; font-size:12px; font-weight:700;
+                   letter-spacing:4px; color:var(--gold); padding-bottom:14px; margin-bottom:16px;
+                   border-bottom:2px dashed rgba(255,255,255,.22); }
+    .box h2 { margin:0 0 6px; background:linear-gradient(90deg,var(--gold),var(--pink),var(--teal));
+              -webkit-background-clip:text; background-clip:text; color:transparent; }
+    input[type=password], #search { width:100%; padding:12px 14px; margin:12px 0; font-size:15px; font-family:inherit;
+           color:#fff; background:rgba(255,255,255,.07); border:1.5px solid rgba(255,255,255,.18);
+           border-radius:12px; transition:.25s; }
+    input[type=password]:focus, #search:focus { outline:none; border-color:var(--pink);
+           background:rgba(255,46,147,.10); box-shadow:0 0 0 4px rgba(255,46,147,.22), 0 0 18px rgba(255,46,147,.35); }
+    #err { min-height:20px; color:var(--pink); font-weight:700; }
+
+    /* ---------- Buttons ---------- */
+    button { padding:11px 24px; border:none; border-radius:40px; font-size:14px; font-weight:800;
+             letter-spacing:1px; cursor:pointer; color:#0d0a2b; transition:.25s;
+             background:linear-gradient(90deg,var(--pink),var(--gold),var(--teal)); background-size:200% 100%;
+             box-shadow:0 6px 18px rgba(255,46,147,.4); }
+    button:hover { transform:translateY(-2px) scale(1.03); background-position:100% 0; }
+    button.red { padding:6px 14px; font-size:12px; color:var(--pink); background:transparent;
+                 border:1.5px solid var(--pink); box-shadow:none; }
+    button.red:hover { background:var(--pink); color:#fff; box-shadow:0 0 14px rgba(255,46,147,.6); }
+
+    /* ---------- Dashboard ---------- */
+    #dash { display:none; padding:24px; max-width:1300px; margin:0 auto; }
+    .stats { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+    .stat { min-width:150px; padding:16px 24px; border-radius:18px; border:2px solid transparent;
+            font-size:13px; letter-spacing:1.5px; text-transform:uppercase; color:#b9b3ee;
+            background:linear-gradient(rgba(21,15,61,.92),rgba(21,15,61,.92)) padding-box,
+                       linear-gradient(135deg,var(--pink),var(--gold),var(--teal)) border-box;
+            box-shadow:0 10px 30px rgba(255,46,147,.18); }
+    .stat b { display:block; font-size:34px; letter-spacing:0; color:var(--gold);
+              text-shadow:0 0 16px rgba(255,196,0,.6); }
+    .tools { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+    .tools #search { flex:1; min-width:200px; margin:0; }
+
+    /* ---------- Table ---------- */
+    .wrap { overflow-x:auto; margin-top:18px; border-radius:18px; border:1px solid rgba(255,255,255,.15);
+            background:rgba(255,255,255,.05); backdrop-filter:blur(8px); box-shadow:0 14px 40px rgba(0,0,0,.35); }
+    table { border-collapse:collapse; width:100%; font-size:14px; }
+    th { padding:13px 12px; text-align:left; white-space:nowrap; font-size:12px; letter-spacing:1.5px;
+         text-transform:uppercase; color:var(--gold); background:rgba(255,255,255,.08);
+         border-bottom:2px solid var(--pink); }
+    td { padding:11px 12px; border-bottom:1px solid rgba(255,255,255,.08); }
+    tr:hover td { background:rgba(255,46,147,.10); }
+    td:nth-child(2) { color:var(--teal); font-weight:700; }
+
+    @media (max-width:600px) { #dash { padding:14px; } .box { margin:40px 14px; } }
+  </style>
+</head>
+<body>
+  <header>Sarang 2027 — Admin Panel</header>
+
+  <!-- Login -->
+  <div class="box" id="loginBox">
+    <h2>Admin Login</h2>
+    <input type="password" id="pw" placeholder="Enter admin password">
+    <div id="err"></div>
+    <button onclick="login()">Login</button>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dash">
+    <div class="stats">
+      <div class="stat"><b id="count">0</b>Total Registrations</div>
+      <div class="stat"><b id="fees">₹0</b>Total Fee</div>
+    </div>
+    <div class="stats" id="eventStats"></div>
+    <div class="tools">
+      <input type="text" id="search" placeholder="Search by name, USN, email, event...">
+      <button onclick="downloadCSV()">Download CSV</button>
+      <button onclick="loadData()">Refresh</button>
+    </div>
+    <div class="wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th><th>Reg ID</th><th>Name</th><th>USN</th><th>Email</th><th>Phone</th>
+            <th>Dept</th><th>Sem</th><th>Events</th><th>Fee</th><th>Payment</th><th>Date</th><th>Delete</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script>
+    // 1) PASTE YOUR FIREBASE CONFIG HERE (replace the whole block)
+    var firebaseConfig = {
+      apiKey: "AIzaSyCHMdihtcs49B5B3GgdgGUvFX3fUFKRU4I",
+      authDomain: "sarang2027.firebaseapp.com",
+      projectId: "sarang2027",
+      storageBucket: "sarang2027.firebasestorage.app",
+      messagingSenderId: "678999472174",
+      appId: "1:678999472174:web:c87ef096e29b0345ebc7bf"
+    };
+
+    // 2) CHANGE THIS ADMIN PASSWORD
+    var ADMIN_PASSWORD = "sarang@2027";
+
+    firebase.initializeApp(firebaseConfig);
+    var db = firebase.firestore();
+    var rows = [];
+
+    function esc(s) {
+      return String(s === undefined || s === null ? "" : s)
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function login() {
+      if (document.getElementById("pw").value === ADMIN_PASSWORD) {
+        document.getElementById("loginBox").style.display = "none";
+        document.getElementById("dash").style.display = "block";
+        loadData();
+      } else {
+        document.getElementById("err").textContent = "Wrong password";
+      }
+    }
+    document.getElementById("pw").addEventListener("keydown", function (e) {
+      if (e.key === "Enter") login();
+    });
+
+    function loadData() {
+      db.collection("registrations").get().then(function (snap) {
+        rows = snap.docs.map(function (d) { return Object.assign({ id: d.id }, d.data()); });
+        rows.sort(function (a, b) {
+          return (b.createdAt ? b.createdAt.seconds : 0) - (a.createdAt ? a.createdAt.seconds : 0);
+        });
+        render();
+      }).catch(function (e) {
+        alert("Could not load data: " + e.message);
+      });
+    }
+
+    function render() {
+      var q = document.getElementById("search").value.toLowerCase();
+      var list = rows.filter(function (r) {
+        return JSON.stringify(r).toLowerCase().indexOf(q) !== -1;
+      });
+      var html = "", total = 0;
+      list.forEach(function (r, i) {
+        total += Number(r.total_fee) || 0;
+        var date = r.createdAt ? r.createdAt.toDate().toLocaleString() : "";
+        html += "<tr>" +
+          "<td>" + (i + 1) + "</td>" +
+          "<td>" + esc(r.registration_id) + "</td>" +
+          "<td>" + esc(r.name) + "</td>" +
+          "<td>" + esc(r.usn) + "</td>" +
+          "<td>" + esc(r.email) + "</td>" +
+          "<td>" + esc(r.phone) + "</td>" +
+          "<td>" + esc(r.department) + "</td>" +
+          "<td>" + esc(r.semester) + "</td>" +
+          "<td>" + esc(r.events) + "</td>" +
+          "<td>₹" + esc(r.total_fee) + "</td>" +
+          "<td>" + esc(r.payment) + "</td>" +
+          "<td>" + esc(date) + "</td>" +
+          "<td><button class='red' onclick=\"removeRow('" + esc(r.id) + "')\">Delete</button></td>" +
+          "</tr>";
+      });
+      document.getElementById("tbody").innerHTML = html || "<tr><td colspan='13'>No registrations found</td></tr>";
+      var counts = {};
+      rows.forEach(function (r) {
+        String(r.events || "").split(",").forEach(function (ev) {
+          ev = ev.trim();
+          if (ev) counts[ev] = (counts[ev] || 0) + 1;
+        });
+      });
+      var evHtml = "";
+      Object.keys(counts).forEach(function (ev) {
+        evHtml += "<div class='stat'><b>" + counts[ev] + "</b>" + esc(ev) + "</div>";
+      });
+      document.getElementById("eventStats").innerHTML = evHtml;
+      document.getElementById("count").textContent = list.length;
+      document.getElementById("fees").textContent = "₹" + total;
+    }
+    document.getElementById("search").addEventListener("input", render);
+
+    function removeRow(id) {
+      if (!confirm("Delete this registration?")) return;
+      db.collection("registrations").doc(id).delete().then(loadData);
+    }
+
+    function downloadCSV() {
+      var head = ["Reg ID","Name","USN","Email","Phone","Department","Semester","Events","Fee","Payment","Address"];
+      var lines = [head.join(",")];
+      rows.forEach(function (r) {
+        var vals = [r.registration_id, r.name, r.usn, r.email, r.phone, r.department,
+                    r.semester, r.events, r.total_fee, r.payment, r.address];
+        lines.push(vals.map(function (v) {
+          return '"' + String(v === undefined ? "" : v).replace(/"/g, '""') + '"';
+        }).join(","));
+      });
+      var blob = new Blob([lines.join("\n")], { type: "text/csv" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "sarang-registrations.csv";
+      a.click();
+    }
+  </script>
+</body>
+</html>
