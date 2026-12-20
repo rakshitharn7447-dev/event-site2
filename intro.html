@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sarang 2027 | Rajeev Institute of Technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* These are only fallbacks. The script below replaces them with the
+     real colors of your website (index.html) when the page opens. */
+  :root{
+    --bg:#10121c;
+    --text:#f4f1ea;
+    --accent:#ff7a3d;
+    --accent-text:#10121c;
+    --muted:rgba(244,241,234,.68);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'DM Sans',system-ui,sans-serif;
+    overflow:hidden;
+    opacity:0;
+    transition:opacity .5s ease;
+  }
+  body.ready{opacity:1}
+
+  /* Rising bars along the bottom: a festival sound-level strip */
+  .bars{
+    position:fixed;left:0;right:0;bottom:0;height:34vh;
+    display:flex;align-items:flex-end;gap:2px;
+    padding:0 2px;
+    pointer-events:none;
+  }
+  .bars i{
+    flex:1;background:var(--accent);opacity:.2;
+    height:12%;transform-origin:bottom;
+    animation:rise var(--d,2.4s) ease-in-out var(--s,0s) infinite alternate;
+  }
+  @keyframes rise{from{height:8%}to{height:var(--h,60%)}}
+
+  .stage{
+    position:relative;z-index:2;
+    min-height:100%;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:max(28px,env(safe-area-inset-top)) 26px max(28px,env(safe-area-inset-bottom));
+    max-width:760px;margin:0 auto;
+  }
+
+  .logo{
+    width:84px;height:84px;border-radius:18px;background:#fff;
+    padding:6px;display:block;
+    opacity:0;transform:translateY(-14px);
+    animation:drop .8s cubic-bezier(.2,.8,.2,1) .3s forwards;
+  }
+  .logo img{width:100%;height:100%;object-fit:contain;display:block;border-radius:12px}
+
+  .college{
+    margin-top:18px;font-size:1rem;color:var(--muted);letter-spacing:.02em;
+    opacity:0;animation:fade .8s ease .7s forwards;
+  }
+
+  .title{
+    margin-top:clamp(22px,6vh,48px);
+    font-family:'Unbounded',system-ui,sans-serif;font-weight:900;
+    font-size:clamp(2.7rem,16.5vw,7.4rem);
+    line-height:1;letter-spacing:-.02em;
+    display:flex;
+  }
+  .title span{display:block;overflow:hidden;padding-bottom:.08em}
+  .title b{
+    display:block;font-weight:900;
+    transform:translateY(105%);
+    animation:up .7s cubic-bezier(.2,.9,.2,1) forwards;
+    animation-delay:calc(.9s + var(--i)*.09s);
+  }
+
+  .rule{
+    height:3px;width:0;margin-top:14px;background:var(--accent);
+    animation:draw 1s cubic-bezier(.6,0,.2,1) 1.7s forwards;
+  }
+  .year{
+    margin-top:14px;
+    font-family:'Unbounded',system-ui,sans-serif;font-weight:700;
+    font-size:clamp(1.3rem,6vw,2.2rem);color:var(--accent);
+    opacity:0;animation:fade .8s ease 2s forwards;
+  }
+  .tag{
+    margin-top:12px;max-width:30ch;font-size:1.05rem;line-height:1.5;color:var(--muted);
+    opacity:0;animation:fade .8s ease 2.2s forwards;
+  }
+
+  .skip{
+    margin-top:clamp(30px,7vh,56px);align-self:flex-start;
+    background:var(--accent);color:var(--accent-text);
+    border:0;border-radius:6px;
+    font:500 1.05rem 'DM Sans',system-ui,sans-serif;
+    padding:15px 26px;cursor:pointer;
+    opacity:0;animation:fade .8s ease 2.5s forwards;
+    transition:transform .15s ease;
+  }
+  .skip:hover{transform:translateX(4px)}
+  .skip:focus-visible{outline:3px solid var(--text);outline-offset:3px}
+
+  /* Two shutters close over the page when the button is pressed */
+  .shutter{
+    position:fixed;top:0;bottom:0;width:50.5%;z-index:10;background:var(--accent);
+    transition:transform .65s cubic-bezier(.7,0,.2,1);
+  }
+  .shutter.l{left:0;transform:translateX(-101%)}
+  .shutter.r{right:0;transform:translateX(101%)}
+  body.leaving .shutter{transform:none}
+  body.leaving .stage{opacity:0;transition:opacity .4s ease .25s}
+
+  @keyframes up{to{transform:none}}
+  @keyframes fade{to{opacity:1}}
+  @keyframes drop{to{opacity:1;transform:none}}
+  @keyframes draw{to{width:min(220px,48vw)}}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01s!important;animation-delay:0s!important}
+    .shutter{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="bars" id="bars" aria-hidden="true"></div>
+
+<main class="stage">
+  <span class="logo"><img src="images/logo.png.jpeg" alt="Rajeev Institute of Technology logo"></span>
+  <p class="college">Rajeev Institute of Technology, Hassan</p>
+
+  <h1 class="title" aria-label="Sarang">
+    <span><b style="--i:0">S</b></span><span><b style="--i:1">A</b></span><span><b style="--i:2">R</b></span><span><b style="--i:3">A</b></span><span><b style="--i:4">N</b></span><span><b style="--i:5">G</b></span>
+  </h1>
+  <div class="rule"></div>
+  <p class="year">2027</p>
+  <p class="tag">The biggest inter-college technical and cultural fest.</p>
+
+  <button class="skip" id="skip" type="button">Skip intro</button>
+</main>
+
+<div class="shutter l"></div>
+<div class="shutter r"></div>
+
+<script>
+  // Tell index.html the intro has been seen, so it does not send you back here.
+  try{ sessionStorage.setItem('introSeen','1'); }catch(e){}
+
+  var HOME = 'index.html';
+
+  // ---- Rising bars ----
+  (function(){
+    var box = document.getElementById('bars');
+    var n = Math.ceil(window.innerWidth / 14);
+    for(var i=0;i<n;i++){
+      var el = document.createElement('i');
+      el.style.setProperty('--h', (25 + Math.random()*75) + '%');
+      el.style.setProperty('--d', (1.6 + Math.random()*2.4) + 's');
+      el.style.setProperty('--s', (-Math.random()*3) + 's');
+      box.appendChild(el);
+    }
+  })();
+
+  // ---- Copy the real colors from the website ----
+  function clear(c){ return !c || c==='transparent' || /rgba\(.*,\s*0\)$/.test(c); }
+  function rgb(c){ var m=c.match(/[\d.]+/g); return m?m.slice(0,3).map(Number):[0,0,0]; }
+  function lum(c){ var a=rgb(c).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});
+    return .2126*a[0]+.7152*a[1]+.0722*a[2]; }
+  function readable(bg){ return lum(bg)>.45 ? '#111111' : '#ffffff'; }
+
+  function applyColors(doc){
+    try{
+      var w = doc.defaultView, cs = function(el){ return w.getComputedStyle(el); };
+      var root = document.documentElement.style;
+
+      // background: first solid color among body, html, header/nav
+      var bg = null, list = [doc.body, doc.documentElement, doc.querySelector('header'), doc.querySelector('nav')];
+      for(var i=0;i<list.length;i++){
+        if(list[i] && !clear(cs(list[i]).backgroundColor)){ bg = cs(list[i]).backgroundColor; break; }
+      }
+      var text = cs(doc.body).color;
+
+      // accent: the Register Now button on the home page
+      var accent = null, btn = null;
+      var links = doc.querySelectorAll('a[href*="register"]');
+      for(var j=links.length-1;j>=0;j--){
+        var s = cs(links[j]);
+        if(!clear(s.backgroundColor)){ accent = s.backgroundColor; btn = links[j]; break; }
+      }
+      if(!accent){
+        var h1 = doc.querySelector('h1');
+        if(h1) accent = cs(h1).color;
+      }
+
+      if(bg){ root.setProperty('--bg', bg); }
+      if(text){
+        root.setProperty('--text', text);
+        var t = rgb(text);
+        root.setProperty('--muted', 'rgba('+t[0]+','+t[1]+','+t[2]+',.7)');
+      }
+      if(accent){
+        root.setProperty('--accent', accent);
+        root.setProperty('--accent-text', readable(accent));
+      }
+    }catch(e){}
+  }
+
+  var shown = false;
+  function show(){ if(shown) return; shown = true; document.body.classList.add('ready'); }
+
+  (function(){
+    var f = document.createElement('iframe');
+    f.src = HOME;
+    f.setAttribute('aria-hidden','true');
+    f.tabIndex = -1;
+    f.style.cssText = 'position:fixed;left:-9999px;top:0;width:1200px;height:800px;border:0;visibility:hidden';
+    f.onload = function(){
+      setTimeout(function(){
+        try{ applyColors(f.contentDocument); }catch(e){}
+        show();
+        setTimeout(function(){ f.remove(); }, 200);
+      }, 150);
+    };
+    document.body.appendChild(f);
+    setTimeout(show, 1500); // never leave the screen blank
+  })();
+
+  // ---- Enter the website ----
+  var going = false;
+  function enter(){
+    if(going) return; going = true;
+    document.body.classList.add('leaving');
+    setTimeout(function(){ location.href = HOME; }, 800);
+  }
+  document.getElementById('skip').addEventListener('click', enter);
+</script>
+</body>
+</html>
