@@ -149,9 +149,6 @@
 <div class="shutter r"></div>
 
 <script>
-  // Tell index.html the intro has been seen, so it does not send you back here.
-  try{ sessionStorage.setItem('introSeen','1'); }catch(e){}
-
   var HOME = 'index.html';
 
   // ---- Rising bars ----
@@ -216,7 +213,7 @@
 
   (function(){
     var f = document.createElement('iframe');
-    f.src = HOME;
+    f.src = HOME + '?nointro=1';
     f.setAttribute('aria-hidden','true');
     f.tabIndex = -1;
     f.style.cssText = 'position:fixed;left:-9999px;top:0;width:1200px;height:800px;border:0;visibility:hidden';
@@ -235,6 +232,7 @@
   var going = false;
   function enter(){
     if(going) return; going = true;
+    try{ sessionStorage.setItem('introSeen','1'); }catch(e){}
     document.body.classList.add('leaving');
     setTimeout(function(){ location.href = HOME; }, 800);
   }
